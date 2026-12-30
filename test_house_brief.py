@@ -58,6 +58,20 @@ class Brief(unittest.TestCase):
         self.assertTrue(text.endswith("I have no data about the SSD temperature."), text)
 
 
+    def test_infinite_number_counts_as_missing(self):
+        text = brief(house(disk={"temperature_c": float("inf"), "used_percent": 7}))
+        self.assertTrue(text.endswith("I have no data about the SSD temperature."), text)
+
+    def test_limits_before_rounding(self):
+        self.assertNotIn("Warning", brief(house(disk={"temperature_c": 69.6, "used_percent": 84.9})))
+        self.assertEqual(brief(house(disk={"temperature_c": 70, "used_percent": 85})).count("Warning"), 2)
+
+    def test_empty_lists(self):
+        text = brief(house(containers=[], lights=[]))
+        self.assertTrue(text.startswith("There are no containers."), text)
+        self.assertTrue(text.endswith("There are no lights."), text)
+
+
 class CommandLine(unittest.TestCase):
     def run_cli(self, text):
         return subprocess.run([sys.executable, str(HERE / "house_brief.py")],

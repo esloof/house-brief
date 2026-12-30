@@ -1,6 +1,7 @@
 """Turn smart home measurements into one short, spoken status report."""
 
 import json
+import math
 import sys
 
 
@@ -46,7 +47,7 @@ def brief(data):
             ("used_percent", 85, "percent full", "usage"),
         ]:
             value = disk.get(key)
-            if value is None:
+            if value is None or not math.isfinite(value):
                 missing.append(f"the SSD {label}")
                 continue
             reading = f"{round(value)} {unit}"
