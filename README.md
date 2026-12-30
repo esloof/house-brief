@@ -48,6 +48,20 @@ Reads JSON from standard input and prints the report. Invalid JSON, or JSON that
 
 It needs access to Docker and a Home Assistant token in `~/.config/ha/token` (or `HA_TOKEN_FILE`). `HA_URL` defaults to `http://127.0.0.1:8123`. To choose and rename lights, copy `lights.example.json` to `lights.json`.
 
+## Dutch
+
+`python3 house_brief.py --language nl` gives the same report in Dutch.
+
+## Ask it out loud
+
+`publish.py nl` sends the report to Home Assistant as `sensor.house_brief`. The text is in the `message` attribute. The user timer in `systemd/` does this every minute:
+
+    $ cp systemd/house-brief.* ~/.config/systemd/user/
+    $ systemctl --user daemon-reload
+    $ systemctl --user enable --now house-brief.timer
+
+`homeassistant/automation.yaml` answers "Hoe gaat het met het huis?" with that text, on any Assist device. Home Assistant needs no access to Docker, and no AI is called. If the report is more than ten minutes old, the answer says so.
+
 ## How it was made
 
 `house_brief.py` was built by Codex and reviewed by Claude through AgentDuo, an experiment in letting two AI assistants check each other. `task.yaml` is the task they were given.

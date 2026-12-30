@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from house_brief import brief
+from house_brief import TEXT, brief
 
 HERE = Path(__file__).resolve().parent
 
@@ -70,6 +70,25 @@ class Brief(unittest.TestCase):
         text = brief(house(containers=[], lights=[]))
         self.assertTrue(text.startswith("There are no containers."), text)
         self.assertTrue(text.endswith("There are no lights."), text)
+
+
+class Dutch(unittest.TestCase):
+    def test_all_well(self):
+        self.assertEqual(brief(house(), "nl"), "Alle 2 containers draaien. "
+                         "De SSD is 52 graden en 7 procent vol. Alle lampen zijn uit.")
+
+    def test_problems(self):
+        text = brief({"containers": [box("a", "exited"), box("b", health="unhealthy")],
+                      "disk": {"temperature_c": 75},
+                      "lights": [light("vloerlamp", "on"), light("bureaulamp", "on"),
+                                 light("hal", "unavailable")]}, "nl")
+        self.assertEqual(text, "Probleem: a draait niet. Probleem: b meldt een storing. "
+                         "Let op: de SSD is 75 graden. Er zijn 2 lampen aan: bureaulamp en vloerlamp. "
+                         "Ik kan hal niet bereiken. Ik heb geen gegevens over het gebruik van de SSD.")
+
+    def test_same_phrases_in_every_language(self):
+        self.assertEqual({k: type(v) for k, v in TEXT["en"].items()}, {k: type(v) for k, v in TEXT["nl"].items()})
+        self.assertEqual(TEXT["en"]["parts"].keys(), TEXT["nl"]["parts"].keys())
 
 
 class CommandLine(unittest.TestCase):
