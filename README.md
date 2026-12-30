@@ -5,7 +5,7 @@ Turns raw measurements from a smart home into one short, spoken status report.
     $ python3 house_brief.py < example.json
     Problem: nodered is not running. The SSD is 52 degrees and 7 percent full. 1 light is on: floor lamp.
 
-Python 3.11+, standard library only. This program does not collect data itself and needs no network access.
+Python 3.11+, standard library only. `house_brief.py` only writes the text and needs no network access. `collect.py` gathers the data.
 
 ## Input
 
@@ -39,3 +39,15 @@ Names are sorted alphabetically and joined as `a`, `a and b` or `a, b and c`. Nu
 ## Command line
 
 Reads JSON from standard input and prints the report. Invalid JSON, or JSON that is not an object, gives a short message on standard error, no traceback, and exit code 1.
+
+## Real data
+
+    $ python3 collect.py | python3 house_brief.py
+
+`collect.py` reads the Docker containers, the usage and NVMe temperature of the root disk, and the lights in Home Assistant. It switches nothing. A source that fails becomes `null`, so the report says what is unknown.
+
+It needs access to Docker and a Home Assistant token in `~/.config/ha/token` (or `HA_TOKEN_FILE`). `HA_URL` defaults to `http://127.0.0.1:8123`. To choose and rename lights, copy `lights.example.json` to `lights.json`.
+
+## How it was made
+
+`house_brief.py` was built by Codex and reviewed by Claude through AgentDuo, an experiment in letting two AI assistants check each other. `task.yaml` is the task they were given.
