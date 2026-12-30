@@ -1,0 +1,12 @@
+{
+  "containers": [
+    {"name": "homeassistant", "state": "running", "health": null},
+    {"name": "esphome", "state": "running", "health": "healthy"},
+    {"name": "nodered", "state": "exited", "health": null}
+  ],
+  "disk": {"temperature_c": 52.4, "used_percent": 7},
+  "lights": [
+    {"name": "floor lamp", "state": "on"},
+    {"name": "desk lamp", "state": "off"}
+  ]
+}

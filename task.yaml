@@ -1,0 +1,12 @@
+title: House Brief implementeren
+instruction: |
+  Implement brief(data) and the command line in house_brief.py exactly as described in README.md.
+  Use only the Python standard library. Change only house_brief.py. Keep the code small and readable.
+acceptance_criteria:
+  - The order, wording and thresholds of all sentences match README.md, including singular and plural.
+  - Limits are compared before rounding, so 69.6 degrees gives no warning.
+  - Every section and every value may be missing or null without an exception, including a container without health and a disk section with only null values.
+  - An empty list of containers or lights gives the sentence from README.md and not "All 0".
+  - If no light is on and at least one is unavailable, the report does not claim that all lights are off.
+  - Invalid JSON, and valid JSON that is not an object, give exit code 1, a short message on standard error and no traceback.
+profile: python
