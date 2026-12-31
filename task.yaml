@@ -1,4 +1,4 @@
-title: House Brief implementeren
+title: Implement House Brief
 instruction: |
   Implement brief(data) and the command line in house_brief.py exactly as described in README.md.
   Use only the Python standard library. Change only house_brief.py. Keep the code small and readable.

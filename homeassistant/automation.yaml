@@ -1,18 +1,14 @@
-alias: "House Brief: vraag hoe het met het huis gaat"
-description: Leest sensor.house_brief voor. Schakelt niets.
+alias: "House Brief: ask how the house is doing"
+description: Reads sensor.house_brief out loud. Switches nothing.
 mode: parallel
 triggers:
   - trigger: conversation
     command:
-      - hoe (gaat|is|staat) het met (het|mijn|ons) huis
-      - hoe gaat het [hier] thuis
-      - hoe staat het huis erbij
-      - hoe is het huis
-      - how (is|'s) the house [doing]
-      - hows the house [doing]
+      - how (is|'s) (the|my|our) house [doing]
+      - hows (the|my|our) house [doing]
 actions:
   - set_conversation_response: >-
       {% set updated = state_attr('sensor.house_brief', 'updated') %}
-      {% if updated is none %}Ik heb nog geen gegevens over het huis.
-      {% elif (now() - as_datetime(updated)).total_seconds() > 600 %}Mijn gegevens over het huis zijn verouderd. Controleer House Brief op de Pi.
+      {% if updated is none %}I have no data about the house yet.
+      {% elif (now() - as_datetime(updated)).total_seconds() > 600 %}My data about the house is out of date. Check House Brief on the Pi.
       {% else %}{{ state_attr('sensor.house_brief', 'message') }}{% endif %}

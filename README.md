@@ -54,13 +54,15 @@ It needs access to Docker and a Home Assistant token in `~/.config/ha/token` (or
 
 ## Ask it out loud
 
-`publish.py nl` sends the report to Home Assistant as `sensor.house_brief`. The text is in the `message` attribute. The user timer in `systemd/` does this every minute:
+`publish.py` sends the report to Home Assistant as `sensor.house_brief`. The text is in the `message` attribute. The user timer in `systemd/` does this every minute:
 
     $ cp systemd/house-brief.* ~/.config/systemd/user/
     $ systemctl --user daemon-reload
     $ systemctl --user enable --now house-brief.timer
 
-`homeassistant/automation.yaml` answers "Hoe gaat het met het huis?" with that text, on any Assist device. Home Assistant needs no access to Docker, and no AI is called. If the report is more than ten minutes old, the answer says so.
+`homeassistant/automation.yaml` answers "How is the house doing?" with that text, on any Assist device. Home Assistant needs no access to Docker, and no AI is called. If the report is more than ten minutes old, the answer says so.
+
+For Dutch, use `publish.py nl` in the service and `homeassistant/automation.nl.yaml`, which answers "Hoe gaat het met het huis?".
 
 ## How it was made
 

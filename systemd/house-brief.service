@@ -4,6 +4,6 @@ Description=House Brief to Home Assistant
 [Service]
 Type=oneshot
 WorkingDirectory=%h/projects/house-brief
-ExecStart=/usr/bin/python3 publish.py nl
+ExecStart=/usr/bin/python3 publish.py
 TimeoutStartSec=50
 Nice=10
